@@ -54,6 +54,24 @@ export async function createSecuritiesTradingEngine(
       };
     }
 
+    case 'ibkr': {
+      const { IBKRTradingEngine } = await import('./providers/ibkr/index.js');
+
+      const engine = new IBKRTradingEngine({
+        host: process.env.IBKR_HOST ?? '127.0.0.1',
+        port: parseInt(process.env.IBKR_PORT ?? '4002', 10),
+        clientId: parseInt(process.env.IBKR_CLIENT_ID ?? '1', 10),
+        allowedSymbols: config.securities.allowedSymbols,
+      });
+
+      await engine.init();
+
+      return {
+        engine,
+        close: () => engine.close(),
+      };
+    }
+
     default:
       throw new Error(`Unknown securities provider: ${(providerConfig as { type: string }).type}`);
   }

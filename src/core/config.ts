@@ -76,6 +76,9 @@ const securitiesSchema = z.object({
       paper: z.boolean().default(true),
     }),
     z.object({
+      type: z.literal('ibkr'),
+    }),
+    z.object({
       type: z.literal('none'),
     }),
   ]).default({ type: 'alpaca', paper: true }),
